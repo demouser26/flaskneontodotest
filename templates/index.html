@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mening Vazifalarim</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen py-10 flex items-start justify-center">
+
+    <div class="w-full max-w-lg bg-white rounded-2xl shadow-xl overflow-hidden mt-10">
+        <div class="bg-blue-600 px-8 py-6">
+            <h1 class="text-3xl font-bold text-white">Vazifalar ro'yxati</h1>
+            <p class="text-blue-200 mt-1">Bugun nimalar qilamiz?</p>
+        </div>
+
+        <div class="p-8">
+            <form action="/add" method="POST" class="flex gap-3 mb-8">
+                <input type="text" name="title" placeholder="Yangi vazifa yozing..." required autocomplete="off"
+                    class="flex-1 px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all text-gray-700">
+                <button type="submit"
+                    class="bg-blue-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-blue-700 transition-colors shadow-md shadow-blue-500/30">
+                    Qo'shish
+                </button>
+            </form>
+
+            <ul class="space-y-3">
+                {% for todo in todos %}
+                <li class="flex items-center justify-between p-4 rounded-xl border transition-all duration-200
+                    {% if todo.completed %} bg-gray-50 border-gray-100 {% else %} bg-white border-gray-200 hover:shadow-md hover:border-blue-200 {% endif %}">
+                    
+                    <div class="flex items-center gap-4 cursor-pointer">
+                        <a href="/toggle/{{ todo.id }}" class="flex-shrink-0 mt-1">
+                            {% if todo.completed %}
+                            <div class="w-6 h-6 rounded-full bg-blue-500 flex items-center justify-center text-white shadow-sm shadow-blue-500/40">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                            {% else %}
+                            <div class="w-6 h-6 rounded-full border-2 border-gray-300 hover:border-blue-500 transition-colors"></div>
+                            {% endif %}
+                        </a>
+                        
+                        <span class="text-lg {% if todo.completed %} line-through text-gray-400 {% else %} text-gray-700 font-medium {% endif %}">
+                            {{ todo.title }}
+                        </span>
+                    </div>
+
+                    <a href="/delete/{{ todo.id }}" class="text-gray-400 hover:text-red-500 hover:bg-red-50 p-2 rounded-lg transition-all" title="O'chirish">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                    </a>
+                </li>
+                {% else %}
+                <div class="text-center py-8">
+                    <p class="text-gray-500">Hozircha vazifalar yo'q. Birinchisini qo'shing!</p>
+                </div>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+</body>
+</html>
